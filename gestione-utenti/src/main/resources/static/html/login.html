@@ -1,0 +1,71 @@
+<!DOCTYPE html>
+<html lang="it">
+
+<head>
+    <meta charset="UTF-8">
+    <title>Login - Gestione Utenti</title>
+    <link rel="stylesheet" href="../css/style.css">
+</head>
+
+<body class="login-body">
+
+    <div class="login-card">
+        <h2>Login</h2>
+
+        <input id="username" placeholder="Username">
+        <input id="password" placeholder="Password" type="password">
+
+        <p id="msg" class="info-msg"></p>
+
+        <button class="btn primary" onclick="doLogin()">Accedi</button>
+    </div>
+
+    <script>
+        const API_BASE = "http://localhost:8080";
+
+        async function doLogin() {
+            const user = document.getElementById("username").value.trim();
+            const pass = document.getElementById("password").value.trim();
+            const msg = document.getElementById("msg");
+
+            msg.innerText = "";
+
+            if (!user || !pass) {
+                msg.innerText = "Inserisci username e password.";
+                msg.style.color = "crimson";
+                return;
+            }
+
+            const auth = "Basic " + btoa(user + ":" + pass);
+
+            try {
+                const res = await fetch(`${API_BASE}/utenti?page=0&size=1`, {
+                    headers: { "Authorization": auth }
+                });
+
+                if (!res.ok) {
+                    msg.innerText = "Credenziali errate o non autorizzato.";
+                    msg.style.color = "crimson";
+                    return;
+                }
+
+                // Salvo Basic Auth e ruolo
+                localStorage.setItem("authHeader", auth);
+                // Ruolo finto lato front: in realtà lo gestisce il back, qui è solo per UI
+                const role = (user === "admin") ? "ADMIN" : "USER";
+                localStorage.setItem("role", role);
+
+                msg.style.color = "lightgreen";
+                msg.innerText = "Login effettuato, reindirizzamento...";
+
+                window.location.href = "index.html";
+            } catch (e) {
+                msg.innerText = "Errore di connessione al server.";
+                msg.style.color = "crimson";
+            }
+        }
+    </script>
+
+</body>
+
+</html>

@@ -1,0 +1,152 @@
+<!DOCTYPE html>
+<html lang="it">
+
+<head>
+    <meta charset="UTF-8">
+    <title>Gestione Utenti</title>
+    <link rel="stylesheet" href="../css/style.css">
+
+    <!-- Check autenticazione / ruolo -->
+    <script>
+        const authHeader = localStorage.getItem("authHeader");
+        const role = localStorage.getItem("role");
+
+        if (!authHeader) {
+            window.location.href = "login.html";
+        }
+    </script>
+</head>
+
+<body>
+
+    <header class="topbar">
+        <div class="topbar-left">
+            <h1>Gestione Utenti</h1>
+        </div>
+        <div class="topbar-right">
+            <span id="welcome"></span>
+            <button class="btn secondary" onclick="changeAccount()">Cambia account</button>
+            <button class="btn danger" onclick="logout()">Logout</button>
+        </div>
+    </header>
+
+    <main class="container">
+
+        <!-- Ricerca -->
+        <section class="card">
+            <h2>Ricerca</h2>
+            <input id="searchQuery" placeholder="Cerca per nome, cognome o CF..." oninput="liveSearch()">
+            <p id="exact-msg" class="info-msg"></p>
+        </section>
+
+        <!-- Creazione utente (solo ADMIN) -->
+        <section class="card" id="create-card">
+            <h2>Crea Utente</h2>
+
+            <input id="nome" placeholder="Nome">
+            <small id="err-nome" class="error"></small>
+
+            <input id="cognome" placeholder="Cognome">
+            <small id="err-cognome" class="error"></small>
+
+            <input id="codiceFiscale" placeholder="Codice Fiscale">
+            <small id="err-codiceFiscale" class="error"></small>
+
+            <input id="dataNascita" type="date">
+            <small id="err-dataNascita" class="error"></small>
+
+            <button class="btn primary" onclick="createUser()">Crea Utente</button>
+            <p id="create-msg" class="info-msg"></p>
+        </section>
+
+        <!-- Lista utenti -->
+        <section class="card">
+            <h2>Lista Utenti</h2>
+
+            <div id="loader" class="loader" style="display:none;">
+                <div class="pulse"></div>
+                <div class="pulse"></div>
+                <div class="pulse"></div>
+            </div>
+
+            <table id="userTable">
+                <thead>
+                    <tr>
+                        <th class="hidden-id" onclick="sortBy('id')">ID</th>
+                        <th onclick="sortBy('nome')">Nome</th>
+                        <th onclick="sortBy('cognome')">Cognome</th>
+                        <th onclick="sortBy('codiceFiscale')">Codice Fiscale</th>
+                        <th onclick="sortBy('dataNascita')">Data Nascita</th>
+                        <th>Azioni</th>
+                    </tr>
+                </thead>
+                <tbody></tbody>
+            </table>
+
+            <div id="pagination" class="pagination">
+                <span id="page-info">Pagina 1 di 1</span>
+                <button id="prev-btn" class="btn small" onclick="prevPage()">&lt;</button>
+                <button id="next-btn" class="btn small" onclick="nextPage()">&gt;</button>
+
+                <select id="page-size" onchange="changePageSize()">
+                    <option value="5">5</option>
+                    <option value="10" selected>10</option>
+                    <option value="20">20</option>
+                    <option value="50">50</option>
+                </select>
+            </div>
+        </section>
+
+    </main>
+
+    <!-- MODAL DETTAGLI -->
+    <div id="detailsModal" class="modal">
+        <div class="modal-content">
+            <h2>Dettagli Utente</h2>
+            <p><strong>ID:</strong> <span id="det-id"></span></p>
+            <p><strong>Nome:</strong> <span id="det-nome"></span></p>
+            <p><strong>Cognome:</strong> <span id="det-cognome"></span></p>
+            <p><strong>Codice Fiscale:</strong> <span id="det-codiceFiscale"></span></p>
+            <p><strong>Data Nascita:</strong> <span id="det-dataNascita"></span></p>
+            <p><strong>Creato il:</strong> <span id="det-creation"></span></p>
+            <p><strong>Ultima modifica:</strong> <span id="det-lastModify"></span></p>
+            <button class="btn secondary" onclick="closeDetailsModal()">Chiudi</button>
+        </div>
+    </div>
+
+    <!-- MODAL UPDATE -->
+    <div id="updateModal" class="modal">
+        <div class="modal-content">
+            <h2>Modifica Utente</h2>
+
+            <input id="edit-id" type="hidden">
+
+            <input id="edit-nome" placeholder="Nome">
+            <input id="edit-cognome" placeholder="Cognome">
+            <input id="edit-codiceFiscale" placeholder="Codice Fiscale">
+            <input id="edit-dataNascita" type="date">
+
+            <button class="btn primary" onclick="confirmUpdate()">Salva Modifiche</button>
+            <button class="btn secondary" onclick="closeModal()">Annulla</button>
+
+            <p id="update-msg" class="info-msg"></p>
+        </div>
+    </div>
+
+    <!-- MODAL DELETE -->
+    <div id="deleteModal" class="modal">
+        <div class="modal-content">
+            <h2>Elimina Utente</h2>
+            <p>Sei sicuro di voler eliminare questo utente?</p>
+
+            <input type="hidden" id="delete-id">
+
+            <button class="btn danger" onclick="confirmDelete()">Elimina</button>
+            <button class="btn secondary" onclick="closeDeleteModal()">Annulla</button>
+        </div>
+    </div>
+
+    <script src="../js/script.js"></script>
+</body>
+
+</html>

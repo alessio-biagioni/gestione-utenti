@@ -1,0 +1,282 @@
+/* RESET BASE */
+* {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+    font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+}
+
+body {
+    background: #0d1117;
+    color: #e6edf3;
+}
+
+/* TOPBAR */
+.topbar {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    background: #161b22;
+    padding: 12px 24px;
+    box-shadow: 0 2px 4px rgba(0, 0, 0, 0.6);
+    position: sticky;
+    top: 0;
+    z-index: 10;
+}
+
+.topbar h1 {
+    font-size: 20px;
+}
+
+.topbar-right {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+}
+
+#welcome {
+    font-size: 14px;
+    opacity: 0.9;
+}
+
+/* CONTAINER */
+.container {
+    max-width: 1100px;
+    margin: 20px auto;
+    padding: 0 16px 40px;
+    display: flex;
+    flex-direction: column;
+    gap: 20px;
+}
+
+/* CARD */
+.card {
+    background: #161b22;
+    border-radius: 12px;
+    padding: 16px 18px;
+    box-shadow: 0 2px 4px rgba(0, 0, 0, 0.6);
+}
+
+.card h2 {
+    margin-bottom: 10px;
+    font-size: 18px;
+}
+
+/* INPUTS */
+input,
+select {
+    width: 100%;
+    padding: 8px 10px;
+    margin: 6px 0 4px;
+    border-radius: 6px;
+    border: 1px solid #30363d;
+    background: #0d1117;
+    color: #e6edf3;
+}
+
+input::placeholder {
+    color: #8b949e;
+}
+
+input:focus {
+    outline: 1px solid #58a6ff;
+    border-color: #58a6ff;
+}
+
+/* BUTTONS */
+.btn {
+    border: none;
+    border-radius: 6px;
+    padding: 8px 12px;
+    cursor: pointer;
+    font-size: 14px;
+    font-weight: 500;
+    transition: transform 0.08s ease, box-shadow 0.08s ease, background 0.15s ease;
+}
+
+.btn.small {
+    padding: 4px 8px;
+    font-size: 12px;
+}
+
+.btn.primary {
+    background: #238636;
+    color: white;
+}
+
+.btn.primary:hover {
+    background: #2ea043;
+}
+
+.btn.secondary {
+    background: #30363d;
+    color: #e6edf3;
+}
+
+.btn.secondary:hover {
+    background: #484f58;
+}
+
+.btn.danger {
+    background: #da3633;
+    color: white;
+}
+
+.btn.danger:hover {
+    background: #f85149;
+}
+
+.btn:active {
+    transform: scale(0.97);
+}
+
+/* MESSAGGI */
+.info-msg {
+    margin-top: 6px;
+    font-size: 13px;
+}
+
+.error {
+    color: #f85149;
+    font-size: 12px;
+    margin-top: -2px;
+    margin-bottom: 4px;
+}
+
+input.invalid {
+    border: 1px solid #f85149;
+}
+
+/* TABELLA */
+table {
+    width: 100%;
+    border-collapse: collapse;
+    margin-top: 10px;
+    font-size: 14px;
+}
+
+thead {
+    background: #21262d;
+}
+
+th,
+td {
+    padding: 8px;
+    border-bottom: 1px solid #30363d;
+    text-align: left;
+}
+
+th {
+    cursor: pointer;
+    user-select: none;
+    font-weight: 600;
+}
+
+th:hover {
+    background: #30363d;
+}
+
+.hidden-id {
+    display: none;
+}
+
+/* PAGINAZIONE */
+.pagination {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 12px;
+    margin-top: 12px;
+    font-size: 13px;
+}
+
+.pagination select {
+    width: auto;
+}
+
+/* LOADER PULSE */
+.loader {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    margin: 10px 0;
+    gap: 8px;
+}
+
+.loader .pulse {
+    width: 10px;
+    height: 10px;
+    border-radius: 50%;
+    background: #58a6ff;
+    animation: pulse 0.6s infinite alternate;
+}
+
+.loader .pulse:nth-child(2) {
+    animation-delay: 0.15s;
+}
+
+.loader .pulse:nth-child(3) {
+    animation-delay: 0.3s;
+}
+
+@keyframes pulse {
+    from {
+        transform: scale(1);
+        opacity: 1;
+    }
+
+    to {
+        transform: scale(1.7);
+        opacity: 0.3;
+    }
+}
+
+/* MODAL */
+.modal {
+    display: none;
+    position: fixed;
+    inset: 0;
+    background: rgba(0, 0, 0, 0.7);
+    z-index: 100;
+    justify-content: center;
+    align-items: center;
+}
+
+.modal-content {
+    background: #161b22;
+    padding: 18px 20px;
+    width: 380px;
+    max-width: 90%;
+    border-radius: 12px;
+    box-shadow: 0 4px 10px rgba(0, 0, 0, 0.7);
+}
+
+.modal-content h2 {
+    margin-bottom: 10px;
+}
+
+.modal-content p {
+    margin: 4px 0;
+}
+
+/* LOGIN */
+.login-body {
+    height: 100vh;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    background: radial-gradient(circle at top, #1f2933, #02040a);
+}
+
+.login-card {
+    background: #161b22;
+    padding: 20px 22px;
+    border-radius: 12px;
+    width: 320px;
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.7);
+    text-align: center;
+}
+
+.login-card h2 {
+    margin-bottom: 12px;
+}
