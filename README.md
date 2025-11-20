@@ -24,7 +24,7 @@ gestione-utenti/
  │   │   │   │   ├── html/         → login.html, index.html
  │   │   │   │   ├── css/          → style.css
  │   │   │   │   ├── js/           → script.js
- │   │   │   └── application.properties
+ │   │   │   └── application.yml
  │   └── test/
  ├── database.sql
  └── README.md
@@ -42,7 +42,7 @@ gestioneutenti
 Contenuto:
 
 - Drop e creazione database  
-- Creazione tabella `uteti`  
+- Creazione tabella `utenti`  
 - Vincoli: NOT NULL, UNIQUE, AUTO_INCREMENT  
 - Codice fiscale case-insensitive  
 - Timestamp automatici (`creation_date`, `last_modify_date`)  
