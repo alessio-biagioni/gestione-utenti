@@ -37,7 +37,7 @@ gestione-utenti/
 gestioneutenti
 ```
 
-### 📦 Script SQL (database.sql)
+### 📦 Script SQL (GestioneUtenti.sql)
 
 Contenuto:
 
@@ -96,21 +96,34 @@ Autenticazione via **Basic Auth**.
 Da MySQL Workbench o CLI:
 
 ```
-source database.sql;
+source GestioneUtenti.sql;
 ```
 
-### 3️⃣ Configurazione `application.properties`
+### 3️⃣ Configurazione `application.yml`
 
 ```properties
-spring.datasource.url=jdbc:mysql://localhost:3306/gestioneutenti?useSSL=false&serverTimezone=UTC
-spring.datasource.username=root
-spring.datasource.password=TUAPASSWORD
+spring:
+  datasource:
+    driver-class-name: com.mysql.cj.jdbc.Driver
+    url: jdbc:mysql://localhost:3306/gestioneutenti?useSSL=false&serverTimezone=UTC
+    username: root
+    password: root
 
-spring.jpa.hibernate.ddl-auto=update
-spring.jpa.show-sql=true
+  jpa:
+    show-sql: true
+    hibernate:
+      ddl-auto: update
+    properties:
+      hibernate:
+        format_sql: true
 
-springdoc.api-docs.enabled=true
-springdoc.swagger-ui.enabled=true
+server:
+  error:
+    include-message: always
+    include-binding-errors: always
+    include stacktrace: never
+    include-exception: false
+
 ```
 
 ### 4️⃣ Avvio dell’app
@@ -142,7 +155,7 @@ Funzionalità:
 - Ricerca full-text  
 - Match esatto codice fiscale  
 - Eliminazione con conferma  
-- Modale dettagli  
+- Modal dettagli  
 - UI dark mode  
 
 ## 📘 Documentazione API (Swagger)
@@ -171,7 +184,7 @@ Ricerca in nome/cognome/codice fiscale.
 ### 🟣 GET `/utenti/searchExact?codiceFiscale=...`
 Match esatto CF.
 
-### 🟢 POST `/uteti`
+### 🟢 POST `/utenti`
 Creazione (ADMIN).
 
 ### 🟡 PUT `/utenti/{id}`
@@ -191,7 +204,7 @@ Eliminazione (ADMIN).
 
 - Backend completo Spring Boot  
 - Frontend HTML/CSS/JS  
-- Script SQL (`database.sql`)  
+- Script SQL (`GestioneUtenti.sql`)  
 - Documentazione API (Swagger)  
 - README.md (questo file)  
 - Gestione ruoli  
